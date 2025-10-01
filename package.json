@@ -1,0 +1,33 @@
+{
+  "name": "dirarch",
+  "version": "0.1.0",
+  "description": "Directory structure design tool with simple notation to YAML conversion",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "dirarch": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "directory",
+    "structure",
+    "yaml",
+    "s3",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

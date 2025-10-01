@@ -1,0 +1,53 @@
+structure:
+  - path: data
+    description: データ保存用ルートディレクトリ
+    children:
+      - path: raw
+        description: 加工前の生データ
+        children:
+          - path: '2024'
+            description: 2024年度データ
+            children:
+              - path: '01'
+                description: 1月
+              - path: '02'
+                description: 2月
+              - path: '03'
+                description: 3月
+          - path: '2025'
+            description: 2025年度データ
+            children:
+              - path: '01'
+                description: 1月
+      - path: processed
+        description: 加工済みデータ
+        children:
+          - path: daily
+            description: 日次処理結果
+          - path: monthly
+            description: 月次集計結果
+          - path: yearly
+            description: 年次集計結果
+      - path: archive
+        description: アーカイブデータ（1年以上前）
+        children:
+          - path: '2023'
+            description: 2023年度アーカイブ
+          - path: '2022'
+            description: 2022年度アーカイブ
+  - path: logs
+    description: ログファイル用ディレクトリ
+    children:
+      - path: application
+        description: アプリケーションログ
+      - path: access
+        description: アクセスログ
+      - path: error
+        description: エラーログ
+  - path: backup
+    description: バックアップ用ディレクトリ
+    children:
+      - path: database
+        description: データベースバックアップ
+      - path: files
+        description: ファイルバックアップ
