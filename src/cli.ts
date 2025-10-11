@@ -4,6 +4,7 @@ import { convertCommand } from './commands/convert.js'
 import { showCommand } from './commands/show.js'
 import { exportCommand } from './commands/export.js'
 import { validateCommand } from './commands/validate.js'
+import { createCommand } from './commands/create.js'
 import type { OutputFormat } from './core/types.js'
 
 const program = new Command()
@@ -47,6 +48,16 @@ program
   .option('--s3', 'S3の命名規則で検証', false)
   .action((yaml: string, options: { s3: boolean }) => {
     validateCommand(yaml, options.s3)
+  })
+
+program
+  .command('create')
+  .description('YAMLファイルからディレクトリ構造を実際に作成')
+  .argument('<yaml>', 'YAMLファイルパス')
+  .option('-o, --output <dir>', '作成先ディレクトリ', '.')
+  .option('--dry-run', 'ドライラン（実際には作成しない）', false)
+  .action((yaml: string, options: { output: string; dryRun: boolean }) => {
+    createCommand(yaml, options.output, options.dryRun)
   })
 
 program.parse()

@@ -8,6 +8,7 @@
 - 🔄 **YAML変換**: 構造化されたYAML形式に変換
 - 🌳 **Tree表示**: 視覚的なツリー表示で確認
 - 📋 **パスリスト出力**: 各種ツールで使いやすいパス一覧
+- 📁 **ディレクトリ作成**: YAMLからディレクトリ構造を実際に作成
 - ✅ **検証機能**: 重複や命名規則をチェック
 - 🚀 **S3対応**: S3の命名規則に対応した検証
 
@@ -99,7 +100,28 @@ data/processed/daily
 data/processed/monthly
 ```
 
-### 5. 構造を検証
+### 5. ディレクトリ構造を実際に作成
+
+```bash
+# ドライラン（確認のみ）
+node dist/cli.js create structure.yaml --dry-run -o ./output
+
+# 実際に作成
+node dist/cli.js create structure.yaml -o ./output
+```
+
+出力:
+
+```
+作成先: /path/to/output
+  /path/to/output/data - データ保存用ルート
+  /path/to/output/data/raw - 加工前の生データ
+  /path/to/output/data/raw/2024 - 2024年度データ
+  ...
+✓ 完了: 22個のディレクトリを作成しました
+```
+
+### 6. 構造を検証
 
 ```bash
 # 基本検証
@@ -152,6 +174,18 @@ node dist/cli.js validate <yaml> [--s3]
 
 オプション:
 - `--s3`: S3の命名規則で検証
+
+### create
+
+YAMLファイルからディレクトリ構造を実際に作成
+
+```bash
+node dist/cli.js create <yaml> [-o <dir>] [--dry-run]
+```
+
+オプション:
+- `-o, --output <dir>`: 作成先ディレクトリ（デフォルト: カレントディレクトリ）
+- `--dry-run`: ドライラン（実際には作成せず、作成予定のみ表示）
 
 ## 簡易記法のルール
 
